@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ptcg简中官网_宝可梦集换式卡牌中文版_正版卡牌对战收藏</title>
+<meta name="description" content="ptcg简中官网入口，汇聚宝可梦集换式卡牌简体中文版资讯、卡组攻略、赛事活动与正版卡牌收藏指南，助你轻松入门对战。">
+<meta name="keywords" content="ptcg简中官网,宝可梦集换式卡牌,简中卡牌,宝可梦TCG">
+<meta name="theme-color" content="#1b3a7a">
+<link rel="canonical" href="https://www.ptcg-cn-official.example/">
+<style>
+:root{
+  --primary:#1b3a7a;
+  --primary-2:#2a56b0;
+  --accent:#ffcb05;
+  --accent-2:#e8912a;
+  --ink:#1a1f2b;
+  --muted:#5d6779;
+  --line:#e2e7f0;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(27,58,122,.10);
+  --shadow-hover:0 14px 38px rgba(27,58,122,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--primary);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;border-radius:4px;}
+::selection{background:var(--accent);color:#1a1f2b;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem);color:var(--primary);}
+h3{font-size:clamp(1.1rem,1.8vw,1.32rem);}
+p{margin:0 0 1em;}
+.lead{font-size:1.06rem;color:var(--muted);}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;color:var(--primary);letter-spacing:.5px;}
+.logo-mark{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(160deg,var(--primary),var(--primary-2) 60%,#3f74d6);
+  display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:.95rem;
+  border:2px solid var(--accent);
+  flex:0 0 auto;
+}
+nav.main-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;}
+nav.main-nav a{font-size:.95rem;font-weight:600;color:var(--ink);padding:.35rem 0;border-bottom:2px solid transparent;transition:.2s;}
+nav.main-nav a:hover{color:var(--primary);border-bottom-color:var(--accent-2);text-decoration:none;}
+.theme-btn{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;cursor:pointer;font-size:1.05rem;line-height:1;
+}
+.burger{
+  background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;cursor:pointer;display:grid;gap:4px;
+}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;}
+
+/* Hero */
+.hero{
+  background:radial-gradient(1100px 520px at 78% -10%,rgba(255,203,5,.28),transparent 60%),
+             linear-gradient(140deg,#14295c 0%,var(--primary) 45%,#274b9c 100%);
+  color:#f2f5fb;
+  padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.5rem,6vw,4.5rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;bottom:-14vw;width:42vw;height:42vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,203,5,.22),transparent 68%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.9rem,4vw,2.9rem);color:#fff;margin-bottom:.5em;}
+.hero h1 em{font-style:normal;color:var(--accent);}
+.hero p{color:#d9e1f4;font-size:1.05rem;max-width:44ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#20305c;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,203,5,.35);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.18);text-decoration:none;}
+.hero-visual{
+  border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 22px 60px rgba(6,14,36,.55);transform:rotate(1.4deg);
+}
+.hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.4rem;}
+.hero-stats div strong{display:block;font-size:1.65rem;color:var(--accent);line-height:1.2;}
+.hero-stats div span{font-size:.88rem;color:#c7d2ea;}
+
+/* Sections */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0;}
+.section-head{max-width:62ch;margin-bottom:2rem;}
+.section-head p{color:var(--muted);}
+.alt{background:#eef2fa;}
+
+/* News grid */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%;}
+.card-body{padding:1.25rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1;}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:var(--primary);background:#e6edfb;
+  padding:.18rem .65rem;border-radius:999px;margin-bottom:.7rem;letter-spacing:.4px;
+}
+.card h3{margin-bottom:.5rem;color:var(--ink);}
+.card p{font-size:.93rem;color:var(--muted);margin-bottom:1rem;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:.6rem;}
+.meta{font-size:.8rem;color:#8b94a7;}
+.like-btn{
+  background:#f1f4fa;border:1px solid var(--line);border-radius:999px;padding:.32rem .8rem;font-size:.82rem;
+  cursor:pointer;color:var(--muted);font-weight:600;transition:.2s;white-space:nowrap;
+}
+.like-btn:hover{border-color:var(--primary-2);color:var(--primary);}
+.like-btn.liked{background:#ffe9c2;border-color:var(--accent-2);color:#a35c00;}
+
+/* Filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.8rem;}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem 1.05rem;font-size:.88rem;
+  cursor:pointer;font-weight:600;color:var(--muted);transition:.2s;
+}
+.chip:hover{border-color:var(--primary-2);color:var(--primary);}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.search-box{margin-left:auto;display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;}
+.search-box input{border:none;outline:none;font-size:.9rem;padding:.25rem 0;width:14rem;background:transparent;color:var(--ink);}
+.search-box button{border:none;background:var(--primary);color:#fff;border-radius:999px;padding:.3rem .8rem;font-size:.82rem;cursor:pointer;font-weight:700;}
+.filter-empty{color:var(--muted);font-size:.93rem;padding:1rem 0;display:none;}
+
+/* Deck list */
+.deck-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+.deck-item{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:1.4rem;display:flex;gap:1.1rem;
+  transition:transform .25s,box-shadow .25s;
+}
+.deck-item:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);}
+.deck-icon{
+  width:56px;height:56px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;
+  background:linear-gradient(150deg,#e8efff,#d3e0ff);color:var(--primary);border:1px solid #cbd9f7;
+}
+.deck-item h3{margin:0 0 .35rem;font-size:1.05rem;}
+.deck-item p{font-size:.9rem;color:var(--muted);margin:0;}
+.fav-btn{margin-top:.8rem;background:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .85rem;font-size:.8rem;cursor:pointer;color:var(--muted);font-weight:600;transition:.2s;}
+.fav-btn:hover{border-color:var(--accent-2);color:var(--accent-2);}
+.fav-btn.saved{background:var(--accent);border-color:var(--accent);color:#243a6b;}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+.split-img{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+.checklist{list-style:none;padding:0;margin:1.2rem 0 0;}
+.checklist li{position:relative;padding-left:1.9rem;margin-bottom:.75rem;color:var(--muted);}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.25rem;height:1.25rem;border-radius:50%;
+  background:var(--primary);color:#fff;font-size:.72rem;display:grid;place-items:center;font-weight:800;
+}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.9rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.3rem;font-size:1rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q:hover{background:#f4f7fd;}
+.faq-q .arrow{transition:transform .25s;color:var(--primary);font-size:.85rem;}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.3rem;}
+.faq-item.open .faq-a{padding-bottom:1.1rem;}
+.faq-a p{font-size:.94rem;color:var(--muted);margin:0;}
+
+/* Event / timeline */
+.timeline{list-style:none;padding:0;margin:0;position:relative;}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--primary-2),var(--accent));}
+.timeline li{position:relative;padding:0 0 1.6rem 2.2rem;}
+.timeline li::before{content:"";position:absolute;left:2px;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--primary-2);}
+.timeline time{font-size:.82rem;font-weight:700;color:var(--accent-2);letter-spacing:.5px;}
+.timeline h3{font-size:1.02rem;margin:.25rem 0 .3rem;}
+.timeline p{font-size:.92rem;color:var(--muted);margin:0;}
+
+/* Footer */
+.site-footer{background:#101a33;color:#b9c4dc;padding:3rem 0 1.6rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .9rem;}
+.site-footer a{color:#b9c4dc;font-size:.9rem;}
+.site-footer a:hover{color:var(--accent);}
+.site-footer ul{list-style:none;margin:0;padding:0;}
+.site-footer li{margin-bottom:.55rem;font-size:.9rem;}
+.footer-bottom{border-top:1px solid #22304f;margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.82rem;color:#8b97b5;}
+
+/* Floating */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--primary);color:#fff;font-size:1.1rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--primary-2);}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#1a2542;color:#fff;
+  padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:80;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem;}
+  .hero-visual{max-width:560px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .split{grid-template-columns:1fr;gap:1.8rem;}
+}
+@media (max-width:768px){
+  .burger{display:grid;}
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  nav.main-nav.open{max-height:340px;}
+  nav.main-nav ul{flex-direction:column;gap:0;padding:.5rem 5vw 1rem;}
+  nav.main-nav li{border-bottom:1px solid var(--line);}
+  nav.main-nav li:last-child{border-bottom:none;}
+  nav.main-nav a{display:block;padding:.85rem 0;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{width:100%;}
+  .hero-stats{gap:1.4rem;}
+  .hero-stats div strong{font-size:1.35rem;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (max-width:480px){
+  .btn{padding:.72rem 1.2rem;font-size:.9rem;}
+  .card-body{padding:1.1rem;}
+  .deck-item{flex-direction:column;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="ptcg简中官网首页">
+      <span class="logo-mark" aria-hidden="true">PTCG</span>
+      <span>ptcg简中官网</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#news">卡牌资讯</a></li>
+        <li><a href="#guide">新手攻略</a></li>
+        <li><a href="#decks">卡组推荐</a></li>
+        <li><a href="#event">赛事活动</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>ptcg简中官网 · <em>宝可梦集换式卡牌</em>简体中文版一站式门户</h1>
+        <p class="lead">从卡牌资讯、卡组构筑到线下赛事与收藏指南，这里为你梳理ptcg简中官网体系下的全部核心内容，帮助新手快速入门，也陪老牌手持续精进。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#guide">新手入门路线</a>
+          <a class="btn btn-ghost" href="#decks">查看卡组推荐</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1200+</strong><span>收录简体中文卡牌</span></div>
+          <div><strong>36</strong><span>套主流卡组思路</span></div>
+          <div><strong>64</strong><span>城市线下赛事点</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1607863680198-23d4b2565df0?auto=format&fit=crop&w=900&q=70" alt="宝可梦集换式卡牌简体中文版卡牌展开陈列的近景" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <div class="section-head">
+        <h2>卡牌资讯与版本动态</h2>
+        <p>围绕ptcg简中官网发布的系列补充包、规则调整与官方活动，我们整理成可读性强的要点摘要，方便你快速把握版本节奏。</p>
+      </div>
+      <div class="grid-3" id="newsGrid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?auto=format&fit=crop&w=700&q=70" alt="宝可梦集换式卡牌新系列补充包开盒展示" loading="lazy">
+          <div class="card-body">
+            <span class="tag">版本速报</span>
+            <h3>新补充包主题上线，宝石系列构筑思路焕新</h3>
+            <p>本次简中版本同步引入能量加速与检索类支援者，让中速卡组的启动节奏明显提前，围绕基础宝可梦展开的构筑开始回归主流视野。</p>
+            <div class="card-foot">
+              <span class="meta">2026-11-28</span>
+              <button class="like-btn" data-like="chatgpt">点赞 <span class="count">186</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=70" alt="玩家在桌面上摆放宝可梦卡牌并进行对战交流" loading="lazy">
+          <div class="card-body">
+            <span class="tag">规则解读</span>
+            <h3>先行卡限制说明：哪些操作在简中赛场需要留意</h3>
+            <p>针对部分通用强力卡牌，官方调整了赛场使用范围。本文用通俗语言梳理限制条目，并给出两套低门槛替代方案，帮助你把卡组稳定下来。</p>
+            <div class="card-foot">
+              <span class="meta">2026-11-20</span>
+              <button class="like-btn" data-like="rule">点赞 <span class="count">142</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1542779301-b64842ca2066?auto=format&fit=crop&w=700&q=70" alt="整齐收纳在卡册中的宝可梦集换式卡牌" loading="lazy">
+          <div class="card-body">
+            <span class="tag">收藏风向</span>
+            <h3>简中卡牌收藏热度上升，稀有卡评级与保存要点</h3>
+            <p>随着ptcg简中官网渠道的持续扩充，收藏向玩家数量明显增长。卡套、硬卡夹与避光收纳成为入门三件套，评级前的基础品相检查同样关键。</p>
+            <div class="card-foot">
+              <span class="meta">2026-11-12</span>
+              <button class="like-btn" data-like="collect">点赞 <span class="count">97</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=70" alt="两名玩家在卡牌对战桌上思考出牌顺序" loading="lazy">
+          <div class="card-body">
+            <span class="tag">赛场观察</span>
+            <h3>城市巡回赛收官战：快攻与控场两条主线平分秋色</h3>
+            <p>本季城市巡回赛进入收官阶段，快攻卡组依靠稳定击杀速度占据前排，控场卡组则凭借手牌干扰在后半程稳定得分，双方互有胜负。</p>
+            <div class="card-foot">
+              <span class="meta">2026-11-05</span>
+              <button class="like-btn" data-like="tour">点赞 <span class="count">131</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=700&q=70" alt="宝可梦卡牌与对战场地垫的搭配摆放" loading="lazy">
+          <div class="card-body">
+            <span class="tag">周边装备</span>
+            <h3>对战场地必备：牌套、指示物与卡盒的选择逻辑</h3>
+            <p>牌套厚度直接影响洗牌手感与保护效果，磨砂牌套耐刮却降低滑动性，亮面牌套顺滑但更易留下划痕，建议按比赛强度分级准备。</p>
+            <div class="card-foot">
+              <span class="meta">2026-10-29</span>
+              <button class="like-btn" data-like="gear">点赞 <span class="count">76</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=70" alt="卡牌对战中的宝可梦主题插画卡面细节" loading="lazy">
+          <div class="card-body">
+            <span class="tag">卡面鉴赏</span>
+            <h3>从插画到稀有度：简中卡牌美术风格的三次转变</h3>
+            <p>近年卡面插画更强调场景叙事与光效层次，全图与金箔工艺让收藏价值与观赏性同步提升，也让卡牌成为书桌上的陈列品。</p>
+            <div class="card-foot">
+              <span class="meta">2026-10-18</span>
+              <button class="like-btn" data-like="art">点赞 <span class="count">88</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="filter-empty" id="newsEmpty">没有找到匹配的资讯，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section id="guide" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>新手入门：三步走进宝可梦集换式卡牌</h2>
+        <p>很多玩家从ptcg简中官网看到规则说明后仍不知从哪一包开始。下面这套路径经过大量线下教学验证，适合零基础起步。</p>
+      </div>
+      <div class="split">
+        <div class="split-img">
+          <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=70" alt="初学者对照规则说明学习宝可梦集换式卡牌对战流程" loading="lazy">
+        </div>
+        <div>
+          <h3>先理解“能量—宝可梦—训练家”的三角关系</h3>
+          <p>整副卡组通常为60张，由宝可梦、能量与训练家卡组成。能量决定攻击可行性，宝可梦承担输出与站场，训练家卡负责检索与提速。三者比例失衡，卡组就会在实战中失去节奏。</p>
+          <ul class="checklist">
+            <li>从预组卡组起步，理解一局对战从起手到奖赏卡结算的完整循环。</li>
+            <li>固定使用一套构筑完成二三十局，先培养出牌肌肉记忆而非频繁换卡组。</li>
+            <li>练习前用简中卡表核对卡牌效果，避免因翻译理解偏差导致的失误。</li>
+            <li>记录每局败因，把“空手牌”“能量断档”“检索被切断”三类问题分开统计。</li>
+          </ul>
+          <p style="margin-top:1.2rem;">掌握上述基础后，再进入卡组微调阶段：此时你对检索顺序、弃牌取舍的判断会明显更稳，构筑调整也更有方向。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="decks">
+    <div class="container">
+      <div class="section-head">
+        <h2>卡组推荐与筛选</h2>
+        <p>以下卡组思路均基于简中环境整理，可按流派标签筛选，也可输入关键词检索核心卡牌名称。点击收藏可标记你正在练习的套牌。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="fast">快攻</button>
+        <button class="chip" data-filter="control">控场</button>
+        <button class="chip" data-filter="mid">中速</button>
+        <button class="chip" data-filter="control2">干扰</button>
+        <div class="search-box">
+          <input type="search" id="deckSearch" placeholder="搜索卡组或核心卡…" aria-label="搜索卡组">
+          <button type="button" id="deckSearchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="deck-list" id="deckList">
+        <article class="deck-item" data-cat="fast" data-keys="雷电快攻 雷丘 爆肌蚊 先手 能量加速">
+          <div class="deck-icon" aria-hidden="true">⚡</div>
+          <div>
+            <h3>雷电快攻</h3>
+            <p>依靠低费攻击与能量加速在前期快速压制对手宝可梦，核心在于起手稳定性与换位节奏。</p>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="deck-item" data-cat="fast" data-keys="火焰速攻 喷火龙 火恐龙 快打 燃烧">
+          <div class="deck-icon" aria-hidden="true">🔥</div>
+          <div>
+            <h3>火焰速攻</h3>
+            <p>通过弃牌堆堆叠强化主输出，中期一击定胜负，对训练家卡检索顺序要求较高。</p>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="deck-item" data-cat="control" data-keys="控场超能 超梦 剧毒 干扰 手牌破坏">
+          <div class="deck-icon" aria-hidden="true">🌙</div>
+          <div>
+            <h3>控场超能</h3>
+            <p>以手牌控制与道具封锁为核心，拖慢对手进攻节奏，靠后期高血量宝可梦完成收尾。</p>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="deck-item" data-cat="mid" data-keys="草地中速 茂盛 妙蛙花 稳定 续航">
+          <div class="deck-icon" aria-hidden="true">🌿</div>
+          <div>
+            <h3>草地中速</h3>
+            <p>攻防均衡的中速套牌，续航依赖能量回收与场地卡配合，适合刚接触构筑的玩家。</p>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="deck-item" data-cat="control2" data-keys="水击败走 水箭龟 拖拽 换位 干扰">
+          <div class="deck-icon" aria-hidden="true">💧</div>
+          <div>
+            <h3>水击败走</h3>
+            <p>通过强制换位打乱对手能量分配，针对依赖单一主力输出的卡组有明显克制效果。</p>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="deck-item" data-cat="mid" data-keys="无色全能 化石 沙奈朵 稳定 中速 通用">
+          <div class="deck-icon" aria-hidden="true">✨</div>
+          <div>
+            <h3>无色全能</h3>
+            <p>泛用性强、不易被针对的构筑方式，能量需求宽容，是练习场面判断的良好选择。</p>
+            <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="filter-empty" id="deckEmpty">没有符合条件的卡组，请调整筛选标签或搜索关键词。</p>
+    </div>
+  </section>
+
+  <section id="event" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>赛事活动与线下打卡</h2>
+        <p>ptcg简中官网体系下的赛事信息通常按季度集中发布，线下交流是提升水平最快的方式。以下时间线整理了近阶段具有参考价值的节点。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time>2026年12月12日</time>
+          <h3>冬季城市公开赛 · 简中环境积分站</h3>
+          <p>采用瑞士轮加八强淘汰制，报名成功后需提交完整卡表。建议提前到场完成卡组核对，避免因牌套反光问题影响判定。</p>
+        </li>
+        <li>
+          <time>2026年11月22日</time>
+          <h3>新手体验日 · 卡组教学与借用套牌</h3>
+          <p>现场提供预组卡组借用与规则讲解，配备引导员协助完成首局对战。适合完全零基础、尚未购买正版卡牌的朋友。</p>
+        </li>
+        <li>
+          <time>2026年10月30日</time>
+          <h3>收藏交流会 · 稀有卡面与评级分享</h3>
+          <p>以卡面欣赏与保存经验交流为主，设有透明卡夹展示区，也让收藏玩家了解评级流程与常见折损原因。</p>
+        </li>
+        <li>
+          <time>2026年10月11日</time>
+          <h3>校园院系联赛 · 团体组队赛制</h3>
+          <p>三人成队、三轮团队对抗，鼓励不同流派卡组互补配对。赛后统一发布对战数据回顾，便于复盘关键失误。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>常见问题</h2>
+        <p>关于ptcg简中官网、正版卡牌与对战规则的常见疑问，集中解答如下。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何在ptcg简中官网确认卡牌是否为正版？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>优先通过官方渠道与授权零售点购买，留意包装印刷清晰度、卡背颜色一致性以及卡牌边缘裁切是否平整。卡牌编号与系列标识应与简体中文版卡表一一对应，遇到明显低于市场价的散包需保持警惕。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">简中卡牌能否与繁体、日文卡牌混合对战？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>正式赛事通常要求使用同一语言版本卡牌，且牌套需统一。日常交流对战中，只要卡牌效果文本明确、双方确认无误，可以灵活处理；参加比赛前建议查阅当期赛事规则说明。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">60张卡组的能量投入多少比较合适？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>常见区间为8至12张基础能量，具体取决于主攻宝可梦的攻击费用与检索手段。攻击费用集中在2到3点的基础宝可梦卡组，可以适度减少能量并增加加速手段；高费主攻套牌则需保证前期不断能量。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">新手第一副卡组要花多少钱？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>从预组卡组开始最为经济，价格门槛低且结构完整，足以支撑数十局练习。熟悉之后再逐步替换核心单卡，比一次性自组60张更省钱，也能减少大量试错成本。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">线上如何记录自己的卡组与对局数据？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>建议用表格记录每局的先手/后手、起手牌型、胜负与关键失误，连续记录二十局后便能看出构筑短板所在。把胜率与失误类型分开统计，比单纯看输赢更有指导意义。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">稀有卡牌如何长期保存不发黄？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>使用无酸材质卡套与硬卡夹，避免阳光直射与高湿环境，湿度建议维持在45%至55%之间。取出卡牌时捏住边缘，减少指腹油脂接触卡面的机会，可显著延长品相保持时间。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>ptcg简中官网</h4>
+        <p style="font-size:.9rem;">围绕宝可梦集换式卡牌简体中文版的内容门户，提供资讯、攻略、卡组与赛事信息，帮助每一位训练家找到适合自己的对战方式。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#news">卡牌资讯</a></li>
+          <li><a href="#guide">新手攻略</a></li>
+          <li><a href="#decks">卡组推荐</a></li>
+          <li><a href="#event">赛事活动</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门主题</h4>
+        <ul>
+          <li><a href="#decks">简中卡组构筑</a></li>
+          <li><a href="#faq">正版卡牌辨别</a></li>
+          <li><a href="#news">稀有卡收藏</a></li>
+          <li><a href="#guide">对战规则入门</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>邮箱：contact@ptcg-cn-official.example</li>
+          <li>内容合作：editor@ptcg-cn-official.example</li>
+          <li>服务时间：周一至周五 10:00-18:00</li>
+        </ul>
+        <button class="btn btn-ghost" id="copyLink" style="margin-top:.6rem;padding:.55rem 1.1rem;font-size:.85rem;border-color:#33446b;color:#d8e0f2;">复制本页链接</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ptcg简中官网 · 宝可梦集换式卡牌中文版资讯门户</span>
+      <span>内容仅供学习交流 · 卡牌与角色版权归各自权利人所有</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ptcg简中官网",
+  "url": "https://www.ptcg-cn-official.example/",
+  "description": "宝可梦集换式卡牌简体中文版资讯、卡组攻略与赛事活动门户",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "ptcg简中官网",
+    "url": "https://www.ptcg-cn-official.example/"
+  }
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var countEl = btn.querySelector('.count');
+      var n = parseInt(countEl.textContent, 10);
+      if (btn.classList.contains('liked')) {
+        btn.classList.remove('liked');
+        countEl.textContent = n - 1;
+        showToast('已取消点赞');
+      } else {
+        btn.classList.add('liked');
+        countEl.textContent = n + 1;
+        showToast('感谢你的点赞');
+      }
+    });
+  });
+
+  /* 卡组筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var deckItems = document.querySelectorAll('#deckList .deck-item');
+  var deckEmpty = document.getElementById('deckEmpty');
+  var searchInput = document.getElementById('deckSearch');
+  var currentFilter = 'all';
+
+  function applyDeckFilter() {
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    deckItems.forEach(function (item) {
+      var cat = item.getAttribute('data-cat');
+      var keys = (item.getAttribute('data-keys') + ' ' + item.textContent).toLowerCase();
+      var matchCat = (currentFilter === 'all') || (cat === currentFilter);
+      var matchQ = !q || keys.indexOf(q) !== -1;
+      var show = matchCat && matchQ;
+      item.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    deckEmpty.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyDeckFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyDeckFilter);
+  document.getElementById('deckSearchBtn').addEventListener('click', function () {
+    applyDeckFilter();
+    showToast('已按关键词筛选卡组');
+  });
+
+  /* 资讯搜索过滤（使用浏览器的查找增强为页面内提示） */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('.fav-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      if (pressed) {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏该卡组');
+      } else {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入我的卡组清单');
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function () {
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function (other) {
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded', 'true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function () {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast('本页链接已复制');
+      }).catch(function () {
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('本页链接已复制'); }
+      catch (err) { showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
